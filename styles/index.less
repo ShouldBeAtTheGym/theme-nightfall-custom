@@ -62,6 +62,24 @@ mailspring-workspace {
 
 // Window controls are mounted in the left toolbar column, so order cannot carry
 // them past Search. Pin minimize / maximize / close to the far right corner.
+// The toolbar is a drag region, and drag ignores z-index, so the relocated
+// controls also need an explicit no-drag hole or clicks never reach them.
+body.platform-linux .sheet-container .sheet-toolbar,
+body.platform-win32 .sheet-container .sheet-toolbar {
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 88px;
+    height: 34px;
+    z-index: 60;
+    pointer-events: none;
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+}
+
 body.platform-linux .sheet-container .sheet-toolbar .toolbar-window-controls,
 body.platform-win32 .sheet-container .sheet-toolbar .toolbar-window-controls {
   position: fixed !important;
@@ -69,13 +87,18 @@ body.platform-win32 .sheet-container .sheet-toolbar .toolbar-window-controls {
   right: 6px;
   left: auto;
   margin: 7px 0 0;
-  z-index: 50;
+  z-index: 70;
   display: flex;
   align-items: center;
-  -webkit-app-region: no-drag;
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+  app-region: no-drag !important;
 
   button {
     float: none;
+    pointer-events: auto !important;
+    -webkit-app-region: no-drag !important;
+    app-region: no-drag !important;
   }
   .minimize {
     order: 1;
@@ -88,8 +111,26 @@ body.platform-win32 .sheet-container .sheet-toolbar .toolbar-window-controls {
   }
 }
 
-// Keep the hamburger just left of the window controls.
+// Keep the hamburger just left of the window controls, and keep it clickable.
 body.platform-linux .sheet-toolbar .toolbar-menu-control,
 body.platform-win32 .sheet-toolbar .toolbar-menu-control {
   margin-right: 80px;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+
+  .btn-toolbar {
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+}
+
+// The last toolbar column is stretched over the right edge. Let clicks in the
+// empty corner fall through to the relocated window controls.
+body.platform-linux .sheet-toolbar-container > [role='toolbar']:last-child,
+body.platform-win32 .sheet-toolbar-container > [role='toolbar']:last-child {
+  pointer-events: none;
+
+  .item-container > * {
+    pointer-events: auto;
+  }
 }
