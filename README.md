@@ -23,6 +23,9 @@ You can also copy or symlink the folder to:
 | Linux | `~/.config/Mailspring/packages/theme-nightfall-custom` |
 | Windows | `%APPDATA%\Mailspring\packages\theme-nightfall-custom` |
 
+<img width="1734" height="878" alt="Screenshot" src="https://github.com/user-attachments/assets/5d295fa5-89a9-4895-8af8-12b21fc7c6ae" />
+
+
 ## Customize
 
 Nightfall's palette lives in `styles/ui-variables.less`. Layout changes are at the bottom of `styles/index.less`:
