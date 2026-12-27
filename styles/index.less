@@ -1,0 +1,95 @@
+@import 'ui-variables';
+@import 'sky-frame';
+@import 'sky-icons';
+@import 'sky-sidebar';
+@import 'sky-side-panel';
+@import 'sky-content';
+
+// The selected row stays dark, so its dark icons are inverted as in every other row.
+.thread-list .focused,
+.draft-list .focused,
+.thread-list.handler-split .list-item.selected {
+  .thread-icon:not(.thread-icon-unread):not(.thread-icon-star) {
+    filter: invert(100%);
+  }
+}
+
+// Dark's read rows are a neutral gray.
+.thread-list .list-item:not(.unread):not(.selected):not(.focused),
+.contact-list .list-item:not(.selected):not(.focused) {
+  color: #c9c7dc;
+}
+
+.thread-list .list-item .draft-icon {
+  filter: brightness(1.6);
+}
+
+// A purple drawn for light backgrounds.
+.activity-dashboard .activity-icon {
+  filter: brightness(1.9);
+}
+
+// Dark gives these the sidebar's color, which is blue here.
+.views-home,
+mailspring-workspace .activity-dashboard {
+  background-color: @background-secondary;
+}
+
+// Dark glyphs on light tiles otherwise.
+.thread-list .list-item:not(.focused, .selected) .list-column-HoverActions .action {
+  filter: invert(100%);
+}
+
+// Keep the three-line card at every list width, with a taller row than the default.
+mailspring-workspace {
+  --thread-list-narrow-style-width: 5000px;
+  --thread-list-item-height-narrow: 96px;
+}
+
+.thread-list-narrow {
+  .list-tabular-item {
+    line-height: 24px;
+  }
+
+  .thread-info-column .participants-wrapper {
+    min-height: 26px;
+  }
+
+  .snippet-and-labels .snippet {
+    min-height: 24px;
+  }
+}
+
+// Window controls are mounted in the left toolbar column, so order cannot carry
+// them past Search. Pin minimize / maximize / close to the far right corner.
+body.platform-linux .sheet-container .sheet-toolbar .toolbar-window-controls,
+body.platform-win32 .sheet-container .sheet-toolbar .toolbar-window-controls {
+  position: fixed !important;
+  top: 0;
+  right: 6px;
+  left: auto;
+  margin: 7px 0 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  -webkit-app-region: no-drag;
+
+  button {
+    float: none;
+  }
+  .minimize {
+    order: 1;
+  }
+  .maximize {
+    order: 2;
+  }
+  .close {
+    order: 3;
+  }
+}
+
+// Keep the hamburger just left of the window controls.
+body.platform-linux .sheet-toolbar .toolbar-menu-control,
+body.platform-win32 .sheet-toolbar .toolbar-menu-control {
+  margin-right: 80px;
+}

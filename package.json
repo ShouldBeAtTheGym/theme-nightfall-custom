@@ -1,0 +1,19 @@
+{
+  "name": "theme-nightfall-custom",
+  "title": "Nightfall Custom",
+  "displayName": "Nightfall Custom",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "Nightfall with a purple Compose button, right-side window controls, and taller three-line message rows.",
+  "license": "GPL-3.0",
+  "keywords": [
+    "mailspring",
+    "mailspring-theme",
+    "theme",
+    "nightfall",
+    "dark"
+  ],
+  "engines": {
+    "mailspring": "*"
+  }
+}
